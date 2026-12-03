@@ -5,7 +5,7 @@ writing and worldbuilding app, as a Home Assistant app in your sidebar.
 Home Assistant signs people in, and each Home Assistant user gets their own
 Inkweld account.
 
-**Status:** beta, following [Inkweld 1.0.0-beta.9](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.9).
+**Status:** beta, following [Inkweld 1.0.0-beta.10](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.10).
 
 ## Installing
 
