@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta.10
+
+- Runs [Inkweld 1.0.0-beta.10](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.10).
+
 ## 1.0.0-beta.9
 
 - Runs [Inkweld 1.0.0-beta.9](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.9),
