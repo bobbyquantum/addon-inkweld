@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.0.0-beta.12
+
+- Runs [Inkweld 1.0.0-beta.12](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.12),
+  and with it the changes from
+  [1.0.0-beta.10](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.10) and
+  [1.0.0-beta.11](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.11),
+  which this app skipped.
+- The Docker warning at the top of Inkweld's release notes doesn't apply here.
+  This app has always kept texts, pictures and accounts in its data folder,
+  which stays in place across updates and is part of its backups.
+- After updating, reload Inkweld wherever it is still open, so that no window
+  keeps running the old version.
+- Security fixes for projects shared with a public link: visitors no longer
+  get published files that aren't shared with Anyone, hidden comments, or
+  activity about collaborators and published files.
+- Fixes several ways to lose writing: blank character sheets replacing
+  filled-in ones, edits made at the same time duplicating the project tree,
+  and canvas layers disappearing when a canvas is reopened or changed on two
+  devices.
+- Deleted items go to a Trash you can restore them from.
+- Projects can have a home page you lay out yourself, element templates can
+  have prose and canvas tabs, and timelines are redesigned with date pickers.
+- Four animated backgrounds, with Highlands as the new default. Pick another
+  in your settings if you prefer a still one.
+- MCP clients on the direct port can read, reply to and resolve comments, and
+  no longer cut a document short when its text contains a "<".
+
 ## 1.0.0-beta.9
 
 - Runs [Inkweld 1.0.0-beta.9](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.9),
