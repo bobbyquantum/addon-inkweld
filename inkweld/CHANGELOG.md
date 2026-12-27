@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-beta.12
+
+- Runs [Inkweld 1.0.0-beta.12](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.12),
+  and with it the changes from
+  [1.0.0-beta.10](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.10) and
+  [1.0.0-beta.11](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.11),
+  which this app skipped.
+
 ## 1.0.0-beta.9
 
 - Runs [Inkweld 1.0.0-beta.9](https://github.com/bobbyquantum/inkweld/releases/tag/v1.0.0-beta.9),
