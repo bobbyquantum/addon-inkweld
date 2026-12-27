@@ -6,6 +6,11 @@ name: Inkweld release
 # the PR body: add the Home Assistant–relevant bullets to the changelog entry
 # before merging.
 #
+# Home Assistant offers the new version only once that PR is merged. The PR is
+# assigned to the repository owner so that GitHub notifies them: one opened by
+# github-actions[bot] doesn't otherwise reach anyone who isn't watching the
+# repository. Bump PRs for older releases that were never merged are closed.
+#
 # Runs hourly; Actions → Inkweld release → Run workflow checks now. Inkweld can
 # also start it straight away with a repository_dispatch of type
 # inkweld-release (that needs a token with access to this repository).
@@ -92,6 +97,7 @@ jobs:
           git diff --stat
 
       - name: Open the PR
+        id: pr
         if: steps.check.outputs.go == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -125,6 +131,32 @@ jobs:
             mv "$body.cut" "$body"
           fi
 
-          gh pr create --base main --head "$BRANCH" \
-            --title "feat: run Inkweld $VERSION" --body-file "$body"
+          url="$(gh pr create --base main --head "$BRANCH" \
+            --title "feat: run Inkweld $VERSION" --body-file "$body")"
+          echo "$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
           gh workflow run lint.yaml --ref "$BRANCH"
+
+      - name: Assign the PR to the owner
+        if: steps.pr.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.pr.outputs.url }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/${URL##*/}/assignees" \
+            -f "assignees[]=$GITHUB_REPOSITORY_OWNER" --silent
+
+      # Their branches stay, in case someone had already edited the changelog.
+      - name: Close the bump PRs this one replaces
+        if: steps.pr.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.pr.outputs.url }}
+          BRANCH: ${{ steps.check.outputs.branch }}
+        run: |
+          gh pr list --state open --base main --app github-actions --limit 50 \
+            --json number,headRefName \
+            --jq '.[] | select(.headRefName | startswith("release/")) | select(.headRefName != env.BRANCH) | .number' |
+            while read -r number; do
+              gh pr close "$number" --comment "Replaced by $URL, which covers this release too."
+            done
